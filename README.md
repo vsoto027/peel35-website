@@ -1,9 +1,13 @@
-# PEEL35 website
+# PEEL35 Website (`peel35.com`)
 
-Standalone static API marketing website. The root `index.html` and `marketing-assets/` directory are ready to publish as a static site; there is no build command or image-processing engine in this repository.
+Standalone static website for **PEEL35 — Digital Chemistry for iPhone**, with zero build step or external CDN dependencies.
 
-The visual examples are rendered output assets. The website page source in the PEEL35 workspace is `web-reference/api.html`, with `web-reference/scripts/build-api-pages.mjs` producing the deployable static files.
+## Routes
+- `/` — Flagship iOS Digital Chemistry showcase (`index.html`)
+- `/privacy/` — App Store Privacy Policy (`privacy/index.html`)
+- `/terms/` — Terms of Use (`terms/index.html`)
+- `/support/` — Darkroom Support & FAQ (`support/index.html`)
+- `/api/` — Preserved Developer API page (`api/index.html`)
 
 ## Publish
-
-For a static-hosting setup, publish this repository's root directory as the output directory with no build command. Preserve the `marketing-assets/` paths relative to `index.html`.
+Publish the repository root directory directly as a static site (Cloudflare Pages, GitHub Pages, Vercel, Netlify, or `peel35-web` Nginx/Caddy) with no build command. `CNAME` is set to `peel35.com`.
