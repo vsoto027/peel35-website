@@ -4,61 +4,82 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PEEL35 — Digital Chemistry for iPhone</title>
-  <meta name="description" content="More than a filter. Real Metal 35mm film optics on iPhone — 60+ film stocks, 35mm acetate to 1-bit RGB thermal Lumen emulsions, optical halation, organic grain, 3D backlit development, 12-shot rolls, and 8×10 contact sheets." />
+  <meta name="description" content="More than a filter. Real Apple Metal 35mm film optics on iPhone — 60+ film stocks, 35mm acetate to 1-bit RGB thermal Lumen emulsions, optical halation, 3D backlit inspection, 12-shot rolls, and 8×10 contact sheets." />
   <meta property="og:title" content="PEEL35 — Film. From the negative up." />
-  <meta property="og:description" content="Real Metal 35mm film optics on iPhone. 60+ film stocks, Lumen 1-bit RGB thermal emulsions, 3D backlit development, 8×10 contact sheets, and lossless EXIF exports. One-time lifetime unlock, zero subscriptions." />
+  <meta property="og:description" content="Real Metal 35mm film optics on iPhone. 60+ emulsions, Lumen 35mm acetate → 1-bit RGB thermal engine, 3D backlit darkroom, 8×10 contact sheets, and lossless EXIF exports. One-time lifetime unlock." />
   <meta property="og:url" content="https://peel35.com/" />
-  <meta property="og:image" content="https://peel35.com/assets/brklyn-bridge.jpg" />
+  <meta property="og:image" content="https://peel35.com/assets/hero-inspect.jpg" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#060607" />
   <link rel="icon" type="image/png" href="/assets/app-icon.png" />
   <link rel="apple-touch-icon" href="/assets/app-icon.png" />
   <style>
     :root {
-      --bg: #070709;
-      --surface: #101013;
-      --surface-2: #171619;
-      --line: rgba(255, 255, 255, 0.10);
-      --line-strong: rgba(255, 255, 255, 0.18);
-      --ink: #f5f4f0;
-      --muted: #a19e98;
-      --faint: #6c6a66;
-      --amber: #eab66a;
-      --amber-soft: rgba(234, 182, 106, 0.14);
-      --cyan: #9be3f5;
+      --bg: #060607;
+      --bg-elev: #0c0c0f;
+      --surface: #111115;
+      --surface-2: #17171c;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.17);
+      --ink: #f6f4ef;
+      --ink-soft: rgba(246, 244, 239, 0.82);
+      --muted: #9e9b94;
+      --faint: #67655f;
+      --amber: #ecb86b;
+      --amber-glow: rgba(236, 184, 107, 0.22);
+      --cyan: #67e0d2;
       --red: #eb3d33;
-      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
-      --serif: "New York", "Iowan Old Style", Georgia, serif;
-      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, monospace;
+      --serif: "New York", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Inter, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background: var(--bg); }
     body {
       background: var(--bg);
       color: var(--ink);
       font-family: var(--sans);
-      line-height: 1.55;
+      line-height: 1.56;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
-
     a { color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* Subtle darkroom grain atmosphere on page shell */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.028;
+      background-image: radial-gradient(rgba(255,255,255,0.6) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+    }
 
     /* Navigation */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
-      z-index: 40;
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
-      background: rgba(7, 7, 9, 0.72);
-      border-bottom: 1px solid var(--line);
+      z-index: 50;
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      background: rgba(6, 6, 7, 0.54);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    nav.scrolled {
+      background: rgba(6, 6, 7, 0.84);
+      border-bottom-color: rgba(255, 255, 255, 0.12);
     }
     .nav-inner {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 13px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -74,108 +95,162 @@
       width: 30px;
       height: 30px;
       border-radius: 7px;
-      border: 1px solid rgba(255,255,255,.16);
-      object-fit: cover;
+      object-fit: contain;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
     }
-    .nav-lockup { height: 22px; width: auto; }
+    .nav-lockup { height: 21px; width: auto; }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 26px;
       font-size: 13px;
       color: var(--muted);
     }
-    .nav-links a { text-decoration: none; transition: color .18s; }
+    .nav-links a {
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
     .nav-links a:hover { color: var(--ink); }
     .nav-cta {
-      padding: 8px 16px;
+      padding: 8px 17px;
       border-radius: 999px;
       background: var(--ink);
-      color: #09090b !important;
+      color: #08080a !important;
       font-weight: 600;
       font-size: 13px;
-      text-decoration: none;
-      transition: transform .18s, opacity .18s;
+      letter-spacing: -0.005em;
+      transition: transform 0.18s ease, opacity 0.18s ease;
     }
-    .nav-cta:hover { opacity: .9; transform: translateY(-1px); }
+    .nav-cta:hover { transform: translateY(-1px); opacity: 0.93; }
 
-    /* Hero */
+    /* ============================================================
+       HERO — Full-bleed Intro Inspection Chiaroscuro Photograph
+       ============================================================ */
     .hero {
       position: relative;
-      min-height: 92vh;
+      min-height: 100svh;
+      min-height: 760px;
       display: flex;
-      align-items: flex-end;
-      padding: 120px 24px 72px;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 120px 28px 56px;
       overflow: hidden;
+      background: #050506;
     }
-    .hero-bg {
+    .hero-media {
       position: absolute;
       inset: 0;
       z-index: 0;
+      overflow: hidden;
     }
-    .hero-bg img {
+    .hero-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 36%;
-      filter: brightness(0.76) contrast(1.04);
-      transform: scale(1.02);
+      object-position: 62% 38%;
+      transform: scale(1.015);
+      filter: contrast(1.03) saturate(1.02);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .hero-bg::after {
+    /* Surgical darkroom vignette: keeps the left typography razor-crisp
+       while leaving her illuminated eye and blossoms completely radiant */
+    .hero-media::after {
       content: "";
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(180deg, rgba(7,7,9,0.58) 0%, rgba(7,7,9,0.18) 38%, rgba(7,7,9,0.82) 76%, #070709 100%),
-        radial-gradient(circle at 70% 30%, rgba(234,182,106,0.10), transparent 55%);
+        linear-gradient(90deg, rgba(6,6,7,0.84) 0%, rgba(6,6,7,0.48) 38%, rgba(6,6,7,0.06) 66%, rgba(6,6,7,0.22) 100%),
+        linear-gradient(180deg, rgba(6,6,7,0.48) 0%, rgba(6,6,7,0.02) 26%, rgba(6,6,7,0.08) 64%, rgba(6,6,7,0.92) 92%, #060607 100%);
     }
+    .hero-light {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.55;
+      background: radial-gradient(640px circle at var(--mx, 64%) var(--my, 42%), rgba(236, 184, 107, 0.12), transparent 62%);
+      transition: opacity 0.4s ease;
+    }
+    /* Whisper-thin optical viewfinder corner brackets */
+    .vf-corners {
+      position: absolute;
+      inset: 84px 28px 28px;
+      max-width: 1260px;
+      margin: 0 auto;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .vf-corners span {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: rgba(246, 244, 239, 0.22);
+      border-style: solid;
+      border-width: 0;
+    }
+    .vf-corners .tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+    .vf-corners .tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+    .vf-corners .bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+    .vf-corners .br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+
     .hero-inner {
       position: relative;
-      z-index: 2;
-      max-width: 1120px;
+      z-index: 3;
+      max-width: 1180px;
       width: 100%;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-      gap: 48px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 40px;
       align-items: end;
     }
+    .hero-copy { max-width: 600px; }
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(16, 16, 19, 0.72);
-      border: 1px solid rgba(234, 182, 106, 0.34);
-      backdrop-filter: blur(14px);
+      background: rgba(12, 12, 15, 0.68);
+      border: 1px solid rgba(236, 184, 107, 0.34);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       font-family: var(--mono);
       font-size: 10.5px;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--amber);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
+    }
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 10px var(--amber);
     }
     h1 {
       font-family: var(--serif);
-      font-size: clamp(44px, 6.8vw, 76px);
+      font-size: clamp(48px, 7.2vw, 86px);
       font-weight: 500;
-      line-height: 1.02;
-      letter-spacing: -0.025em;
-      margin-bottom: 20px;
+      line-height: 0.99;
+      letter-spacing: -0.028em;
+      margin-bottom: 22px;
+      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
     }
     .hero-sub {
-      font-size: clamp(16px, 2vw, 19px);
-      color: rgba(245, 244, 240, 0.84);
-      max-width: 560px;
+      font-size: clamp(16px, 1.8vw, 19px);
+      line-height: 1.58;
+      color: var(--ink-soft);
+      max-width: 520px;
       margin-bottom: 30px;
     }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
     .btn-primary {
       display: inline-flex;
@@ -184,102 +259,115 @@
       padding: 14px 26px;
       border-radius: 999px;
       background: var(--ink);
-      color: #09090b;
+      color: #08080a;
       font-weight: 600;
       font-size: 15px;
       text-decoration: none;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
-      transition: transform .18s, opacity .18s;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      transition: transform 0.18s ease, opacity 0.18s ease;
     }
-    .btn-primary:hover { transform: translateY(-1px); opacity: .94; }
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.94; }
     .btn-ghost {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 14px 22px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid var(--line-strong);
+      background: rgba(16, 16, 20, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: var(--ink);
       font-weight: 500;
       font-size: 15px;
       text-decoration: none;
-      backdrop-filter: blur(12px);
-      transition: background .18s;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: background 0.18s ease, border-color 0.18s ease;
     }
-    .btn-ghost:hover { background: rgba(255,255,255,0.14); }
-    .hero-meta {
-      margin-top: 22px;
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    /* Hero bottom telemetry bar */
+    .hero-hud {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      text-align: right;
+    }
+    .hud-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      background: rgba(10, 10, 13, 0.66);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .hud-chip b { color: var(--amber); font-weight: 600; }
+    .hud-meta {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
       font-family: var(--mono);
       font-size: 11px;
       letter-spacing: 0.11em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: rgba(246, 244, 239, 0.66);
     }
 
-    /* Interactive Negative Scan Demo Card */
-    .scan-card {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: #0d0c0b;
-      box-shadow: 0 30px 70px rgba(0,0,0,0.68);
-      aspect-ratio: 2 / 3;
-      max-width: 320px;
-      margin-left: auto;
-      cursor: ew-resize;
-      user-select: none;
+    /* Metric proof strip */
+    .proof-strip {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-elev);
     }
-    .scan-card img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
+    .proof-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
     }
-    .scan-neg {
-      filter: invert(0.92) sepia(0.55) hue-rotate(175deg) saturate(1.5) contrast(1.05) brightness(0.86);
-      clip-path: inset(0 0 52% 0);
+    .proof-stat strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 4px;
     }
-    .scan-laser {
-      position: absolute;
-      left: 0; right: 0;
-      top: 48%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--amber), #fff4dc, var(--amber), transparent);
-      box-shadow: 0 0 18px 3px rgba(234, 182, 106, 0.72);
-      pointer-events: none;
-    }
-    .scan-badge {
-      position: absolute;
-      left: 12px; right: 12px; bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 7px 10px;
-      border-radius: 10px;
-      background: rgba(7, 7, 9, 0.78);
-      border: 1px solid rgba(255,255,255,0.12);
-      backdrop-filter: blur(12px);
+    .proof-stat span {
       font-family: var(--mono);
-      font-size: 10px;
+      font-size: 10.5px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--amber);
+      color: var(--muted);
     }
 
     /* Sections */
     section {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 96px 24px;
+      padding: 104px 28px;
       border-top: 1px solid var(--line);
     }
+    section.no-border { border-top: none; }
     .section-head {
-      max-width: 640px;
-      margin-bottom: 48px;
+      max-width: 680px;
+      margin-bottom: 44px;
     }
     .eyebrow {
       font-family: var(--mono);
@@ -290,41 +378,268 @@
       color: var(--amber);
       margin-bottom: 12px;
     }
+    .eyebrow.cyan { color: var(--cyan); }
     h2 {
       font-family: var(--serif);
-      font-size: clamp(32px, 4.6vw, 48px);
+      font-size: clamp(34px, 4.8vw, 54px);
       font-weight: 500;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
     }
     .section-copy {
-      font-size: 16px;
+      font-size: 16.5px;
       color: var(--muted);
+      line-height: 1.62;
     }
 
-    /* Gallery Trio */
-    .trio {
+    /* ============================================================
+       01 — INTERACTIVE LIVE FILM LAB COMPARATOR
+       ============================================================ */
+    .lab-shell {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 34px 80px rgba(0, 0, 0, 0.62);
+    }
+    .lab-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #09090b;
+      cursor: ew-resize;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .lab-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .lab-before {
+      clip-path: inset(0 50% 0 0);
+      will-change: clip-path;
+    }
+    .lab-divider {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      width: 1.5px;
+      background: linear-gradient(180deg, rgba(236,184,107,0.3), var(--amber), #fff5e2, var(--amber), rgba(236,184,107,0.3));
+      box-shadow: 0 0 18px 2px rgba(236, 184, 107, 0.55);
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .lab-knob {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px; height: 42px;
+      border-radius: 999px;
+      background: rgba(8, 8, 10, 0.82);
+      border: 1.5px solid rgba(236, 184, 107, 0.85);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--amber);
+      font-family: var(--mono);
+      font-size: 13px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.6);
+    }
+    .lab-tag {
+      position: absolute;
+      top: 14px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(7, 7, 9, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .lab-tag.left { left: 14px; }
+    .lab-tag.right { right: 14px; color: var(--amber); border-color: rgba(236, 184, 107, 0.34); }
+
+    .lab-readout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 18px 4px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .lab-stock-title {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lab-stock-title strong {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+    .lab-stock-title span {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .lab-stock-note {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .stock-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 16px;
+    }
+    .stock-pill {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink-soft);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .stock-pill:hover {
+      background: rgba(255, 255, 255, 0.10);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: var(--ink);
+    }
+    .stock-pill.active {
+      background: var(--ink);
+      color: #08080a;
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+    .stock-pill.lumen-tag.active {
+      background: var(--cyan);
+      color: #051212;
+      border-color: var(--cyan);
+    }
+
+    /* ============================================================
+       02 — LUMEN: 35MM ACETATE → 1-BIT RGB THERMAL MEDIUM
+       ============================================================ */
+    .lumen-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 40px;
+      background:
+        radial-gradient(circle at 86% 12%, rgba(103, 224, 210, 0.11), transparent 46%),
+        radial-gradient(circle at 14% 92%, rgba(236, 184, 107, 0.09), transparent 46%),
+        var(--surface);
+      border: 1px solid rgba(103, 224, 210, 0.22);
+      overflow: hidden;
+    }
+    .lumen-steps {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      gap: 16px;
+      margin: 32px 0 28px;
+    }
+    .lumen-step {
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(6, 6, 8, 0.62);
+      border: 1px solid var(--line);
+    }
+    .lumen-step .num {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.15em;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+    .lumen-step h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .lumen-step p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .lumen-triptych {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .lumen-tile {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #08080a;
+      border: 1px solid var(--line);
+    }
+    .lumen-tile img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+    .lumen-tile figcaption {
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .lumen-tile strong {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .lumen-tile span { font-size: 12px; color: var(--muted); }
+
+    /* ============================================================
+       03 — EDITORIAL MONOGRAPH GALLERY
+       ============================================================ */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr 1fr;
+      gap: 18px;
     }
     .frame-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 16px;
       overflow: hidden;
-      transition: transform .25s ease, border-color .25s ease;
+      transition: transform 0.28s ease, border-color 0.28s ease;
     }
     .frame-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(234, 182, 106, 0.36);
+      border-color: rgba(236, 184, 107, 0.38);
     }
     .frame-card img {
       width: 100%;
       aspect-ratio: 2 / 3;
       object-fit: cover;
-      display: block;
     }
     .frame-cap {
       padding: 14px 16px;
@@ -335,112 +650,137 @@
     }
     .frame-cap strong {
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 11px;
       letter-spacing: 0.12em;
-      color: var(--ink);
     }
-    .frame-cap span {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .frame-cap span { font-size: 12px; color: var(--muted); }
 
-    /* Feature Split */
+    /* ============================================================
+       04 — 3D BACKLIT INSPECTION (INSPIRED BY INTRO SCENE)
+       ============================================================ */
     .split {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 56px;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 60px;
       align-items: center;
     }
-
-    /* Interactive 3D Strip */
-    .strip-stage {
-      perspective: 900px;
+    .lightbox-stage {
+      position: relative;
+      perspective: 1000px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 22px;
+      padding: 34px 18px 26px;
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse 75% 58% at 50% 44%, rgba(255, 224, 174, 0.22), rgba(236, 184, 107, 0.06) 52%, transparent 78%),
+        #0a0908;
+      border: 1px solid var(--line);
+      overflow: hidden;
     }
     .strip-3d {
       width: 100%;
-      max-width: 480px;
-      background: #141210;
-      border-radius: 14px;
-      border: 1px solid rgba(234, 182, 106, 0.34);
-      padding: 10px 14px;
-      box-shadow: 0 28px 60px rgba(0,0,0,0.65);
+      max-width: 510px;
+      background: linear-gradient(180deg, #1b130c 0%, #140e09 100%);
+      border-radius: 12px;
+      border: 1px solid rgba(236, 184, 107, 0.36);
+      padding: 9px 12px;
+      box-shadow:
+        0 0 48px rgba(255, 214, 152, 0.14),
+        0 28px 64px rgba(0, 0, 0, 0.72);
       transform-style: preserve-3d;
-      transition: transform .18s ease-out;
+      transition: transform 0.18s ease-out;
     }
     .sprockets {
       display: flex;
       justify-content: space-between;
       gap: 6px;
-      padding: 4px 0;
+      padding: 3px 2px;
     }
     .sprockets span {
-      width: 12px;
-      height: 8px;
-      border-radius: 2px;
-      background: rgba(255,255,255,0.16);
+      width: 13px;
+      height: 9px;
+      border-radius: 2.5px;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 236, 200, 0.78), rgba(255, 204, 134, 0.42));
+      box-shadow: 0 0 8px rgba(255, 212, 146, 0.45);
     }
     .edge-print {
       font-family: var(--mono);
       font-size: 9px;
-      letter-spacing: 0.16em;
-      color: rgba(234, 182, 106, 0.86);
+      letter-spacing: 0.17em;
+      color: rgba(242, 194, 114, 0.90);
       text-align: center;
-      padding: 2px 0 4px;
+      padding: 2px 0 3px;
+    }
+    .strip-frames-3 {
+      display: grid;
+      grid-template-columns: 0.34fr 1.32fr 0.34fr;
+      gap: 6px;
+      margin: 4px 0;
+    }
+    .strip-side {
+      border-radius: 3px;
+      overflow: hidden;
+      opacity: 0.38;
+      filter: brightness(0.72) contrast(1.05);
+    }
+    .strip-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
     .strip-window {
       position: relative;
-      border-radius: 4px;
+      border-radius: 3px;
       overflow: hidden;
       aspect-ratio: 3 / 2;
-      margin: 4px 0;
     }
     .strip-window img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
-      transition: filter .35s ease;
+      transition: filter 0.32s ease;
     }
     .strip-sheen {
       position: absolute;
       inset: 0;
-      background: linear-gradient(125deg, transparent 22%, rgba(255,255,255,0.22) 48%, transparent 72%);
+      background: linear-gradient(120deg, transparent 24%, rgba(255, 250, 238, 0.24) 48%, transparent 72%);
       pointer-events: none;
-      transition: opacity .2s;
     }
     .stop-bar {
       display: flex;
       gap: 8px;
+      position: relative;
+      z-index: 2;
     }
     .stop-btn {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 7px 14px;
+      padding: 7px 15px;
       border-radius: 999px;
       border: 1px solid var(--line-strong);
-      background: rgba(255,255,255,0.06);
+      background: rgba(255, 255, 255, 0.05);
       color: var(--muted);
       cursor: pointer;
-      transition: all .18s;
+      transition: all 0.18s ease;
     }
     .stop-btn.active {
       background: var(--amber);
-      color: #0b0a09;
+      color: #0b0907;
       border-color: var(--amber);
     }
 
-    /* Interactive Contact Sheet */
+    /* ============================================================
+       05 — 12-SHOT ROLLS, CONTACT SHEET & DARKROOM PRINTS
+       ============================================================ */
     .sheet-card {
       background: #0a0a0c;
       border: 1px solid var(--line-strong);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 28px 64px rgba(0,0,0,0.62);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
     }
     .sheet-top, .sheet-foot {
       display: flex;
@@ -452,10 +792,14 @@
     }
     .sheet-top { padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 12px; color: var(--ink); }
     .sheet-strip {
-      background: #121110;
+      background: #131110;
       border-radius: 10px;
       padding: 10px;
       margin-bottom: 12px;
+    }
+    .sheet-strip .sprockets span {
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow: none;
     }
     .sheet-frames {
       display: grid;
@@ -467,46 +811,45 @@
       position: relative;
       aspect-ratio: 4 / 3;
       overflow: hidden;
-      border: 1.5px solid rgba(255,255,255,0.10);
+      border: 1.5px solid rgba(255, 255, 255, 0.10);
       cursor: pointer;
-      transition: border-color .2s, box-shadow .2s, opacity .2s;
-      opacity: 0.78;
+      transition: border-color 0.2s, box-shadow 0.2s, opacity 0.2s;
+      opacity: 0.76;
     }
     .sheet-frame.picked {
       border-color: var(--red);
-      box-shadow: 0 0 18px rgba(235, 61, 51, 0.32);
+      box-shadow: 0 0 18px rgba(235, 61, 51, 0.34);
       opacity: 1;
     }
-    .sheet-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sheet-frame img { width: 100%; height: 100%; object-fit: cover; }
     .sheet-star {
       position: absolute;
       top: 6px; right: 6px;
       color: var(--red);
       font-size: 12px;
       display: none;
-      text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
     }
     .sheet-frame.picked .sheet-star { display: block; }
 
-    /* Diptych Showcase */
+    /* Print Diptych */
     .diptych {
       position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 360px;
+      min-height: 380px;
     }
     .sprocket-bleed {
       position: relative;
-      width: 210px;
+      width: 224px;
       aspect-ratio: 3 / 4;
-      border-radius: 8px;
+      border-radius: 4px;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.18);
-      transform: rotate(-8deg) translateX(-34px);
-      box-shadow: 0 24px 52px rgba(0,0,0,0.65);
+      transform: rotate(-7.5deg) translateX(-34px);
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.72);
     }
-    .sprocket-bleed img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sprocket-bleed img { width: 100%; height: 100%; object-fit: cover; }
     .bleed-holes {
       position: absolute;
       left: 10px; right: 10px;
@@ -518,8 +861,7 @@
     .bleed-holes span {
       width: 12px; height: 8px;
       border-radius: 2px;
-      background: rgba(0,0,0,0.92);
-      border: 0.5px solid rgba(255,255,255,0.16);
+      background: #060607;
     }
     .bleed-code {
       position: absolute;
@@ -529,89 +871,87 @@
       font-size: 9px;
       letter-spacing: 0.14em;
       color: var(--amber);
-      text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
     }
     .obsidian-matte {
       position: relative;
       z-index: 2;
-      width: 236px;
-      background: #0b0a09;
-      border: 1px solid rgba(234, 182, 106, 0.34);
-      border-radius: 10px;
-      padding: 12px 12px 16px;
-      transform: rotate(3.5deg) translateX(-28px);
-      box-shadow: 0 30px 64px rgba(0,0,0,0.75);
+      width: 248px;
+      background: #0a0909;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 13px 13px 18px;
+      transform: rotate(3deg) translateX(-28px);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.80);
     }
     .obsidian-matte img {
       width: 100%;
       aspect-ratio: 4 / 5;
       object-fit: cover;
-      display: block;
-      border: 0.5px solid rgba(255,255,255,0.08);
     }
     .matte-text {
       text-align: center;
-      margin-top: 13px;
+      margin-top: 14px;
       font-family: var(--mono);
     }
-    .matte-text .t1 {
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      color: rgba(255,255,255,0.86);
-    }
-    .matte-text .t2 {
-      font-size: 9px;
-      letter-spacing: 0.12em;
-      color: rgba(255,255,255,0.48);
-      margin-top: 3px;
-    }
+    .matte-text .t1 { font-size: 10px; letter-spacing: 0.13em; color: rgba(255, 255, 255, 0.88); }
+    .matte-text .t2 { font-size: 9px; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.46); margin-top: 3px; }
 
-    /* Spec List */
+    /* Spec grid */
     .specs {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-top: 26px;
+      margin-top: 28px;
     }
     .spec-item {
-      padding: 14px 16px;
-      border-radius: 12px;
+      padding: 15px 17px;
+      border-radius: 13px;
       background: var(--surface);
       border: 1px solid var(--line);
     }
-    .spec-item strong {
-      display: block;
-      font-size: 13.5px;
-      margin-bottom: 3px;
-    }
-    .spec-item span {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
+    .spec-item strong { display: block; font-size: 13.5px; margin-bottom: 4px; color: var(--ink); }
+    .spec-item span { font-size: 12.5px; color: var(--muted); }
 
-    /* Pricing Vault */
+    /* ============================================================
+       06 — APP ICON + LIFETIME VAULT PRICING
+       ============================================================ */
     .pricing-box {
       position: relative;
-      border-radius: 24px;
-      padding: 48px 36px;
+      border-radius: 26px;
+      padding: 54px 40px;
       background:
-        radial-gradient(circle at 50% 0%, rgba(234,182,106,0.14), transparent 55%),
+        radial-gradient(circle at 50% 0%, rgba(236, 184, 107, 0.13), transparent 56%),
         var(--surface);
-      border: 1px solid rgba(234, 182, 106, 0.28);
+      border: 1px solid rgba(236, 184, 107, 0.28);
       text-align: center;
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
     }
+    .icon-duo {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .icon-duo img {
+      width: 72px;
+      height: 72px;
+      border-radius: 17px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      transition: transform 0.22s ease;
+    }
+    .icon-duo img:hover { transform: translateY(-3px) scale(1.03); }
     .price-row {
       display: flex;
       justify-content: center;
       align-items: baseline;
-      gap: 10px;
+      gap: 12px;
       margin: 22px 0 8px;
     }
     .price-num {
       font-family: var(--serif);
-      font-size: 54px;
+      font-size: 58px;
       font-weight: 500;
       letter-spacing: -0.03em;
     }
@@ -627,20 +967,26 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       text-align: left;
-      max-width: 560px;
-      margin: 28px auto 32px;
+      max-width: 580px;
+      margin: 28px auto 34px;
+    }
+    .pricing-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
     .pricing-foot {
-      margin-top: 18px;
+      margin-top: 20px;
       font-size: 12.5px;
       color: var(--faint);
     }
 
     /* Footer */
     footer {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 40px 24px 72px;
+      padding: 40px 28px 72px;
       border-top: 1px solid var(--line);
       display: flex;
       flex-wrap: wrap;
@@ -650,37 +996,47 @@
       font-size: 13px;
       color: var(--muted);
     }
-    .foot-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-    }
-    .foot-links a { text-decoration: none; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 22px; }
+    .foot-links a { text-decoration: none; transition: color 0.18s; }
     .foot-links a:hover { color: var(--ink); }
 
-    @media (max-width: 860px) {
-      .hero-inner, .split, .trio { grid-template-columns: 1fr; }
-      .scan-card { margin: 8px auto 0; max-width: 280px; }
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero-inner, .split, .gallery-grid, .lumen-steps, .lumen-triptych { grid-template-columns: 1fr; }
+      .proof-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-hud { align-items: flex-start; text-align: left; }
       .nav-links .hide-sm { display: none; }
-      .diptych { min-height: 310px; }
-      .sprocket-bleed { width: 164px; transform: rotate(-8deg) translateX(-16px); }
-      .obsidian-matte { width: 188px; transform: rotate(3.5deg) translateX(-16px); }
+      .lumen-card { padding: 28px 20px; }
+      .diptych { min-height: 320px; }
+      .sprocket-bleed { width: 170px; transform: rotate(-7.5deg) translateX(-16px); }
+      .obsidian-matte { width: 196px; transform: rotate(3deg) translateX(-16px); }
     }
-    @media (max-width: 560px) {
+    @media (max-width: 580px) {
+      .hero { min-height: 92svh; padding: 108px 20px 44px; }
+      .hero-media img { object-position: 56% 32%; }
+      .vf-corners { inset: 74px 16px 16px; }
+      section { padding: 76px 20px; }
+      .nav-inner { padding: 12px 20px; }
       .specs, .pricing-grid { grid-template-columns: 1fr; }
-      .pricing-box { padding: 36px 20px; }
+      .pricing-box { padding: 40px 22px; }
+      .lab-shell { padding: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
 <body>
-  <nav>
+  <nav id="siteNav">
     <div class="nav-inner">
       <a class="nav-brand" href="#">
         <img class="nav-icon" src="/assets/app-icon.png" alt="PEEL35 icon" />
         <img class="nav-lockup" src="/assets/peel35-lockup.png" alt="PEEL35 Digital Chemistry" />
       </a>
       <div class="nav-links">
-        <a class="hide-sm" href="#chemistry">Chemistry</a>
+        <a class="hide-sm" href="#emulsions">Emulsions</a>
+        <a class="hide-sm" href="#lumen">Lumen</a>
         <a class="hide-sm" href="#darkroom">3D Darkroom</a>
         <a class="hide-sm" href="#prints">Prints</a>
         <a class="hide-sm" href="#pricing">Pricing</a>
@@ -689,61 +1045,179 @@
     </div>
   </nav>
 
-  <!-- Hero -->
-  <header class="hero">
-    <div class="hero-bg">
-      <img src="/assets/brklyn-bridge.jpg" alt="Dusk Golden Gate portrait developed on BRKLYN-400 in PEEL35" />
+  <!-- HERO: Iconic Intro Inspection Chiaroscuro Photograph -->
+  <header class="hero" id="hero">
+    <div class="hero-media">
+      <img src="/assets/hero-inspect.jpg" alt="Chiaroscuro floral portrait developed on RF PRO 400 in PEEL35" />
     </div>
+    <div class="hero-light" id="heroLight" aria-hidden="true"></div>
+    <div class="vf-corners" aria-hidden="true">
+      <span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span>
+    </div>
+
     <div class="hero-inner">
-      <div>
-        <div class="pill">Metal Film Optics &middot; Virtual 35mm Negative &middot; Halation</div>
+      <div class="hero-copy">
+        <div class="pill"><span class="pill-dot"></span>Apple Metal Optics &middot; 35mm Acetate &middot; 1-Bit RGB Lumen</div>
         <h1>Film.<br />From the negative up.</h1>
         <p class="hero-sub">
-          More than a filter. PEEL35 models real 35mm film density, optical halation, organic grain,
-          and spectral scanning on Apple Metal &mdash; 100% on your iPhone.
+          More than a filter. PEEL35 models real 35mm acetate density curves, optical edge halation,
+          organic silver-halide grain, and 1-bit RGB thermal reintegration &mdash; 100% on your iPhone.
         </p>
         <div class="hero-actions">
-          <a class="btn-primary" href="#chemistry">
-            <span>Explore Digital Chemistry</span>
+          <a class="btn-primary" href="#emulsions">
+            <span>Compare Real Emulsions</span>
             <span>&rarr;</span>
           </a>
-          <a class="btn-ghost" href="#pricing">Lifetime Unlock</a>
+          <a class="btn-ghost" href="#pricing">Lifetime Unlock &middot; $19.95</a>
         </div>
-        <div class="hero-meta">iPhone &middot; 100% On-Device &middot; Zero Subscriptions</div>
+        <div class="hud-meta">
+          <span>60+ Film Stocks</span>
+          <span>100% On-Device</span>
+          <span>Zero Subscriptions</span>
+        </div>
       </div>
 
-      <div class="scan-card" id="scanCard" title="Drag or move cursor to scan negative to positive">
-        <img src="/assets/tungsten-silk.jpg" alt="Tungsten 800 positive with optical halation" />
-        <img class="scan-neg" id="scanNeg" src="/assets/tungsten-silk.jpg" alt="Virtual 35mm negative" />
-        <div class="scan-laser" id="scanLaser"></div>
-        <div class="scan-badge">
-          <span>TUNGSTEN 800 &middot; HALATION</span>
-          <span id="scanHint">SCANNING</span>
+      <div class="hero-hud">
+        <div class="hud-chip">
+          <span>FRAME <b>01A</b></span>
+          <span>RF PRO 400</span>
+          <span><b>ISO 400</b></span>
+        </div>
+        <div class="hud-chip">
+          <span>DEVELOPED IN <b>PEEL35 METAL</b></span>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- 01 Digital Chemistry -->
-  <section id="chemistry">
+  <!-- Proof Strip -->
+  <div class="proof-strip">
+    <div class="proof-inner">
+      <div class="proof-stat">
+        <strong>60+</strong>
+        <span>Curated Film Emulsions</span>
+      </div>
+      <div class="proof-stat">
+        <strong>35mm &rarr; 1-Bit</strong>
+        <span>Lumen RGB Thermal Medium</span>
+      </div>
+      <div class="proof-stat">
+        <strong>300 DPI</strong>
+        <span>8&times;10 Contact Sheets &amp; PNG</span>
+      </div>
+      <div class="proof-stat">
+        <strong>$19.95</strong>
+        <span>One-Time Lifetime Unlock</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 Interactive Live Emulsion Comparator -->
+  <section id="emulsions" class="no-border">
     <div class="section-head">
-      <div class="eyebrow">01 &middot; Digital Chemistry</div>
-      <h2>Real Metal film optics.<br />Zero plastic presets.</h2>
+      <div class="eyebrow">01 &middot; Live Metal Emulsion Lab</div>
+      <h2>Drag across real chemistry.<br />Zero CSS tricks.</h2>
       <p class="section-copy">
-        Every photograph below was developed directly through PEEL35's on-device Metal pipeline &mdash;
-        modelling 35mm acetate film density curves, red-orange optical halation around bright edges, organic silver-halide grain,
-        and our hybrid Lumen 1-bit RGB thermal reintegration engine.
+        Every frame below is an authentic on-device PEEL35 Metal render from the exact same camera photograph.
+        Pick a stock and drag the scanner beam to compare the ungraded source against the developed film.
       </p>
     </div>
 
-    <div class="trio">
-      <figure class="frame-card">
-        <img src="/assets/brklyn-bridge.jpg" alt="BRKLYN-400 dusk bridge portrait" loading="lazy" />
-        <figcaption class="frame-cap">
-          <strong>BRKLYN-400</strong>
-          <span>Muted city daylight &middot; Free starter</span>
-        </figcaption>
-      </figure>
+    <div class="lab-shell">
+      <div class="lab-stage" id="labStage" aria-label="Interactive before and after film stock comparison">
+        <img id="labAfter" src="/assets/lab/brklyn400.jpg" alt="Photograph developed in PEEL35" />
+        <img id="labBefore" class="lab-before" src="/assets/lab/original.jpg" alt="Original ungraded source photograph" />
+        <div class="lab-divider" id="labDivider">
+          <div class="lab-knob" aria-hidden="true">&harr;</div>
+        </div>
+        <div class="lab-tag left">Ungraded Source</div>
+        <div class="lab-tag right" id="labRightTag">BRKLYN-400 &middot; ISO 400</div>
+      </div>
+
+      <div class="lab-readout">
+        <div class="lab-stock-title">
+          <strong id="labName">BRKLYN-400</strong>
+          <span id="labMeta">EDITORIAL &middot; ISO 400 &middot; FREE STARTER</span>
+        </div>
+        <p class="lab-stock-note" id="labNote">Muted city color, cool daylight, warm weathered tones, and fine organic grain.</p>
+      </div>
+
+      <div class="stock-pills" id="stockPills" role="tablist" aria-label="Select film stock">
+        <button class="stock-pill active" data-slug="brklyn400">BRKLYN-400</button>
+        <button class="stock-pill" data-slug="sotoa1">SOTO-A1</button>
+        <button class="stock-pill" data-slug="jxp2">JXP-2</button>
+        <button class="stock-pill" data-slug="agave400">Agave-400</button>
+        <button class="stock-pill lumen-tag" data-slug="lumen-thermal">Lumen Thermal</button>
+        <button class="stock-pill lumen-tag" data-slug="lumen-drift">Lumen Drift</button>
+        <button class="stock-pill lumen-tag" data-slug="lumen-1600">Lumen 1600</button>
+        <button class="stock-pill lumen-tag" data-slug="lumen-neon">Lumen Neon</button>
+        <button class="stock-pill" data-slug="cyan-shift">Cyan Shift</button>
+        <button class="stock-pill" data-slug="infra-red">Infra Red</button>
+        <button class="stock-pill" data-slug="noir-3200">Noir 3200</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Lumen: 35mm Acetate to 1-Bit RGB Thermal -->
+  <section id="lumen">
+    <div class="lumen-card">
+      <div class="section-head" style="margin-bottom:0;">
+        <div class="eyebrow cyan">02 &middot; Exclusive Lumen Engine</div>
+        <h2>35mm acetate meets<br />1-bit RGB thermal plates.</h2>
+        <p class="section-copy">
+          Something no ordinary filter app can fake. Every Lumen stock exposes a virtual 35mm acetate negative first,
+          then separates Red, Green, and Blue across 1000&ndash;1200 dot integer thermal plates or quantized spectral light packets
+          before reintegrating them into a completely new photographic medium.
+        </p>
+      </div>
+
+      <div class="lumen-steps">
+        <div class="lumen-step">
+          <div class="num">STAGE 01</div>
+          <h3>35mm Acetate Exposure</h3>
+          <p>Scene light hits virtual emulsion density curves, dye layers, optical halation, and authentic silver-halide grain first.</p>
+        </div>
+        <div class="lumen-step">
+          <div class="num">STAGE 02</div>
+          <h3>1-Bit RGB Plate Split</h3>
+          <p>Red, Green, and Blue separate onto discrete 1000&ndash;1200 dot integer grids with adaptive gamma and 1-bit dithering.</p>
+        </div>
+        <div class="lumen-step">
+          <div class="num">STAGE 03</div>
+          <h3>Hybrid Reintegration</h3>
+          <p>Plates recombine into 8 distinct Lumen stocks &mdash; from crisp 1-bit halftones to film-grain shadows with glowing firefly sparks.</p>
+        </div>
+      </div>
+
+      <div class="lumen-triptych">
+        <figure class="lumen-tile">
+          <img src="/assets/lab/lumen-thermal.jpg" alt="Lumen Thermal 1-bit RGB halftone" loading="lazy" />
+          <figcaption><strong>Lumen Thermal</strong><span>1200-dot RGB halftone</span></figcaption>
+        </figure>
+        <figure class="lumen-tile">
+          <img src="/assets/lab/lumen-drift.jpg" alt="Lumen Drift 1-bit RGB dithering and fireflies" loading="lazy" />
+          <figcaption><strong>Lumen Drift</strong><span>Deep teal darks &amp; fireflies</span></figcaption>
+        </figure>
+        <figure class="lumen-tile">
+          <img src="/assets/lab/lumen-1600.jpg" alt="Lumen 1600 hybrid film grain and thermal bloom" loading="lazy" />
+          <figcaption><strong>Lumen 1600</strong><span>ISO 1600 grain + thermal</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Editorial Gallery -->
+  <section id="gallery">
+    <div class="section-head">
+      <div class="eyebrow">03 &middot; Real Scans</div>
+      <h2>Optical halation.<br />True dye density.</h2>
+      <p class="section-copy">
+        From dusk cobalt streetscapes on Tungsten 800 to muted twilight skin on BRKLYN-400 and RF PRO 400 &mdash;
+        every grain clump and red-orange highlight halo is computed physically per pixel on Apple Metal.
+      </p>
+    </div>
+
+    <div class="gallery-grid">
       <figure class="frame-card">
         <img src="/assets/tungsten-silk.jpg" alt="Tungsten 800 amber silk halation" loading="lazy" />
         <figcaption class="frame-cap">
@@ -752,32 +1226,43 @@
         </figcaption>
       </figure>
       <figure class="frame-card">
-        <img src="/assets/brklyn-lake.jpg" alt="BRKLYN-400 golden twilight lake trio" loading="lazy" />
+        <img src="/assets/brklyn-bridge.jpg" alt="BRKLYN-400 dusk Golden Gate portrait" loading="lazy" />
         <figcaption class="frame-cap">
           <strong>BRKLYN-400</strong>
-          <span>Open shadow density &middot; Fine grain</span>
+          <span>Muted city dusk &middot; Free starter</span>
+        </figcaption>
+      </figure>
+      <figure class="frame-card">
+        <img src="/assets/rfpro-monolith.jpg" alt="RF PRO 400 desert monolith editorial" loading="lazy" />
+        <figcaption class="frame-cap">
+          <strong>RF PRO 400</strong>
+          <span>Restrained portrait &middot; Soft roll-off</span>
         </figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- 02 Develop in 3D Light -->
+  <!-- 04 3D Backlit Inspection -->
   <section id="darkroom">
     <div class="split">
-      <div class="strip-stage">
+      <div class="lightbox-stage">
         <div class="strip-3d" id="strip3d">
           <div class="edge-print">18A &middot; RF PRO 400 &middot; PEEL35</div>
           <div class="sprockets">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
-          <div class="strip-window">
-            <img id="stripImg" src="/assets/rfpro-chiaroscuro.jpg" alt="Chiaroscuro portrait on RF PRO 400 35mm strip" />
-            <div class="strip-sheen" id="stripSheen"></div>
+          <div class="strip-frames-3">
+            <div class="strip-side"><img src="/assets/brklyn-lake.jpg" alt="Neighboring roll frame" loading="lazy" /></div>
+            <div class="strip-window">
+              <img id="stripImg" src="/assets/hero-inspect.jpg" alt="Backlit 35mm inspection frame on RF PRO 400" loading="lazy" />
+              <div class="strip-sheen" id="stripSheen"></div>
+            </div>
+            <div class="strip-side"><img src="/assets/rfpro-portrait.jpg" alt="Neighboring roll frame" loading="lazy" /></div>
           </div>
           <div class="sprockets">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
           </div>
-          <div class="edge-print" id="stripReadout">ISO 400 &middot; PUSH +1 &middot; DIGITAL CHEMISTRY</div>
+          <div class="edge-print" id="stripReadout">ISO 400 &middot; PUSH +1 &middot; 35MM ACETATE</div>
         </div>
 
         <div class="stop-bar" role="group" aria-label="Push and pull stops">
@@ -789,35 +1274,35 @@
       </div>
 
       <div>
-        <div class="eyebrow">02 &middot; 3D Backlit Inspection</div>
-        <h2>Develop in<br />physical 3D light.</h2>
+        <div class="eyebrow">04 &middot; 3D Backlit Inspection</div>
+        <h2>Hold your negative<br />up to the light.</h2>
         <p class="section-copy">
-          Watch emulsions form in the bath, tilt your developed 35mm strip in real specular light,
-          and push or pull stops anytime without re-shooting. Tap a stop on the left to preview live push/pull latitude.
+          Watch emulsions form in the developer bath, tilt your developed 35mm strip in real specular acetate light,
+          and push or pull development stops anytime without re-shooting. Move across the strip or tap a stop to preview.
         </p>
         <div class="specs">
           <div class="spec-item">
             <strong>Optical Glass Viewfinder</strong>
-            <span>Curved sapphire crystal optics, 24/35/50mm framing, and magnetic 0 EV vernier dial.</span>
+            <span>Curved sapphire optics, 24/35/50mm framelines, and magnetic 0 EV exposure dial.</span>
           </div>
           <div class="spec-item">
-            <strong>Hardware Shutter &amp; Tactile Audio</strong>
-            <span>Volume &amp; Camera Control shutter, real 48 kHz studio shutter, and synchronized CoreHaptics.</span>
+            <strong>Mechanical Audio &amp; Haptics</strong>
+            <span>Hardware shutter support, 48 kHz studio shutter audio, and synchronized CoreHaptics.</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 03 12-Shot Rolls & Contact Sheets -->
-  <section id="rolls">
-    <div class="split">
+  <!-- 05 12-Shot Rolls & Print Darkroom -->
+  <section id="prints">
+    <div class="split" style="margin-bottom:84px;">
       <div>
-        <div class="eyebrow">03 &middot; 12-Shot Rolls &amp; Lightbox</div>
+        <div class="eyebrow">05 &middot; 12-Shot Rolls &amp; Contact Sheets</div>
         <h2>Shoot 12-shot rolls.<br />Print 8&times;10 sheets.</h2>
         <p class="section-copy">
-          Shoot instant Quick Reveal or load a physical 12-exposure roll. Scrub the filmstrip lightbox,
-          mark your favorite frames with a red China marker, and export crisp 300 DPI 8&times;10 darkroom contact sheets.
+          Shoot instant Quick Reveal or load a deliberate 12-exposure roll. Scrub the filmstrip lightbox,
+          mark your favorite picks with a red China marker, and export crisp 300 DPI 8&times;10 darkroom contact sheets.
         </p>
       </div>
 
@@ -832,15 +1317,15 @@
           </div>
           <div class="sheet-frames" id="sheetFrames">
             <div class="sheet-frame" data-tag="01A">
-              <img src="/assets/rfpro-monolith.jpg" alt="Monolith dusk editorial" style="object-position:center 20%;" />
+              <img src="/assets/rfpro-monolith.jpg" alt="Monolith dusk editorial" style="object-position:center 20%;" loading="lazy" />
               <span class="sheet-star">&#9733;</span>
             </div>
             <div class="sheet-frame picked" data-tag="02A">
-              <img src="/assets/rfpro-portrait.jpg" alt="Intimate golden close-up portrait" />
+              <img src="/assets/rfpro-portrait.jpg" alt="Intimate golden close-up portrait" loading="lazy" />
               <span class="sheet-star">&#9733;</span>
             </div>
             <div class="sheet-frame" data-tag="03A">
-              <img src="/assets/brklyn-lake.jpg" alt="Twilight lake reflections" />
+              <img src="/assets/brklyn-lake.jpg" alt="Twilight lake reflections" loading="lazy" />
               <span class="sheet-star">&#9733;</span>
             </div>
           </div>
@@ -854,20 +1339,17 @@
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- 04 Print Like a Darkroom -->
-  <section id="prints">
     <div class="split">
       <div class="diptych">
         <div class="sprocket-bleed">
-          <img src="/assets/brklyn-lake.jpg" alt="Full-sprocket 35mm print" />
+          <img src="/assets/brklyn-lake.jpg" alt="Full-sprocket 35mm print" loading="lazy" />
           <div class="bleed-holes top"><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <div class="bleed-code">24A &middot; BRKLYN-400</div>
           <div class="bleed-holes bottom"><span></span><span></span><span></span><span></span><span></span><span></span></div>
         </div>
         <div class="obsidian-matte">
-          <img src="/assets/rfpro-portrait.jpg" alt="Obsidian archival matte print" />
+          <img src="/assets/rfpro-portrait.jpg" alt="Obsidian archival matte print" loading="lazy" />
           <div class="matte-text">
             <div class="t1">TWILIGHT STUDY &middot; NOV 2026</div>
             <div class="t2">BROOKLYN, NY &middot; PEEL35</div>
@@ -876,32 +1358,38 @@
       </div>
 
       <div>
-        <div class="eyebrow">04 &middot; Full Sprocket &middot; Dark Matte &middot; Scan Reels</div>
+        <div class="eyebrow">06 &middot; Full Sprocket &middot; Dark Matte &middot; Scan Reels</div>
         <h2>Print like a<br />darkroom.</h2>
         <p class="section-copy">
-          Export lossless EXIF-tagged PNGs, custom archival lettering on White Paper or Obsidian Matte cards
-          (with optional film stock and per-print titles), full-sprocket frames, 4000 DPI real-scan dust, and Scan Reels.
+          Export lossless EXIF-tagged PNGs, clean edge-to-edge Full Sprocket strips, White Paper or Obsidian Matte gallery cards
+          with custom archival lettering, 4000 DPI real-scan dust, and animated Scan Reels with darkroom scores.
         </p>
         <div class="specs">
           <div class="spec-item">
             <strong>Custom Archival Lettering</strong>
-            <span>Save your name, date, series title, or website &mdash; or export a pure blank gallery border.</span>
+            <span>Save your signature, date, series title, or website &mdash; or export a pure blank gallery mount.</span>
           </div>
           <div class="spec-item">
             <strong>Lossless EXIF &amp; Scan Reels</strong>
-            <span>Native capture timestamps, film metadata, and animated darkroom reveal reels.</span>
+            <span>Native capture timestamps, film stock metadata, and 35mm / Print Scan reveal reels.</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Pricing -->
+  <!-- 06 Pricing Vault & Native Liquid Glass Icons -->
   <section id="pricing">
     <div class="pricing-box">
-      <div class="pill" style="margin-bottom:14px;">Lifetime Access &middot; No Subscription</div>
+      <div class="icon-duo" aria-label="PEEL35 Light and Dark Mode iOS App Icons">
+        <img src="/assets/app-icon.png" alt="PEEL35 Light Mode matte white app icon" />
+        <img src="/assets/app-icon-dark.png" alt="PEEL35 Dark Mode obsidian negative cyan app icon" />
+      </div>
+      <div>
+        <div class="pill" style="margin-bottom:14px;">Lifetime Access &middot; No Subscription</div>
+      </div>
       <h2>Own the entire darkroom.</h2>
-      <p class="section-copy" style="max-width:520px;margin:0 auto;">
+      <p class="section-copy" style="max-width:540px;margin:0 auto;">
         Start free on BRKLYN-400, Lumen Neon, HB-1, and JXP-1. When you're ready, unlock every film stock forever with a single purchase.
       </p>
       <div class="price-row">
@@ -910,23 +1398,26 @@
       </div>
       <div class="pricing-grid">
         <div class="spec-item">
-          <strong>Complete Film Vault</strong>
-          <span>60+ stocks across Portrait, Editorial, Lumen 35mm Acetate &rarr; 1-bit RGB Thermal, Cinema, B&amp;W, Artists, Infrared &amp; Expired.</span>
+          <strong>60+ Film Vault</strong>
+          <span>Portrait, Editorial, all 8 Lumen 1-bit stocks, Cinema, B&amp;W, Artists, Infrared &amp; Expired.</span>
         </div>
         <div class="spec-item">
           <strong>Unlimited Development</strong>
-          <span>No daily limit + full 12-shot batch roll development.</span>
+          <span>No daily limit + full 12-shot batch roll development &amp; 300 DPI contact sheets.</span>
         </div>
         <div class="spec-item">
           <strong>Zero Subscriptions Ever</strong>
-          <span>Pay once via the App Store. Future film stocks included.</span>
+          <span>Pay once via the App Store. Future film stocks and darkroom tools included.</span>
         </div>
         <div class="spec-item">
           <strong>100% On-Device Privacy</strong>
-          <span>No cloud uploads, no accounts, no tracking SDKs.</span>
+          <span>No cloud uploads, no accounts, no tracking SDKs. Your photos stay yours.</span>
         </div>
       </div>
-      <a class="btn-primary" href="/support/">Support &amp; Darkroom Guide</a>
+      <div class="pricing-actions">
+        <a class="btn-primary" href="/support/">Support &amp; Darkroom Guide</a>
+        <a class="btn-ghost" href="/privacy/">Read Privacy Policy</a>
+      </div>
       <p class="pricing-foot">
         Starter films include a 6-frame starter roll plus 3 free developments each day.
       </p>
@@ -945,83 +1436,194 @@
   </footer>
 
   <script>
-    // Hero negative-to-positive laser scan loop + pointer scrub
+    // Nav scroll state + subtle Hero backlit light sweep
     (function () {
-      const card = document.getElementById('scanCard');
-      const neg = document.getElementById('scanNeg');
-      const laser = document.getElementById('scanLaser');
-      const hint = document.getElementById('scanHint');
-      let manual = false;
-      function setPos(p) {
-        const clamped = Math.max(0.04, Math.min(0.96, p));
-        neg.style.clipPath = `inset(0 0 ${((1 - clamped) * 100).toFixed(2)}% 0)`;
-        laser.style.top = `${(clamped * 100).toFixed(2)}%`;
-      }
-      card.addEventListener('pointermove', e => {
-        manual = true;
-        hint.textContent = 'LIVE SCAN';
-        const r = card.getBoundingClientRect();
-        setPos((e.clientY - r.top) / r.height);
-      });
-      card.addEventListener('pointerleave', () => {
-        manual = false;
-        hint.textContent = 'SCANNING';
-      });
-      let start = performance.now();
-      function tick(now) {
-        if (!manual) {
-          const t = ((now - start) / 1000) % 4.6;
-          const p = t < 2.2 ? 0.5 + 0.42 * Math.cos(Math.PI * (t / 2.2)) : 0.08 + 0.84 * ((t - 2.2) / 2.4);
-          setPos(p);
-        }
-        requestAnimationFrame(tick);
-      }
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        requestAnimationFrame(tick);
+      const nav = document.getElementById('siteNav');
+      const hero = document.getElementById('hero');
+      const heroLight = document.getElementById('heroLight');
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 28);
+      }, { passive: true });
+      if (hero && heroLight) {
+        hero.addEventListener('pointermove', e => {
+          const r = hero.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width) * 100;
+          const y = ((e.clientY - r.top) / r.height) * 100;
+          heroLight.style.setProperty('--mx', x.toFixed(1) + '%');
+          heroLight.style.setProperty('--my', y.toFixed(1) + '%');
+        });
       }
     })();
 
-    // Beat 2: Interactive 3D strip tilt + live Push/Pull stops
+    // 01: Interactive Live Film Emulsion Comparator
+    (function () {
+      const stocks = {
+        'brklyn400': {
+          name: 'BRKLYN-400',
+          meta: 'EDITORIAL · ISO 400 · FREE STARTER',
+          tag: 'BRKLYN-400 · ISO 400',
+          note: 'Muted city color, cool daylight, warm weathered tones, and fine organic grain.'
+        },
+        'sotoa1': {
+          name: 'SOTO-A1',
+          meta: 'ARTISTS · ISO 200',
+          tag: 'SOTO-A1 · ISO 200',
+          note: 'Quiet green light, cyan shadows, muted gold highlights, and restrained JXP color grain.'
+        },
+        'jxp2': {
+          name: 'JXP-2',
+          meta: 'ARTISTS · ISO 200',
+          tag: 'JXP-2 · ISO 200',
+          note: 'Amber paper warmth, olive mids, lifted highs, and expressive tactile dye grain.'
+        },
+        'agave400': {
+          name: 'Agave-400',
+          meta: 'EXPIRED · ISO 400',
+          tag: 'AGAVE-400 · ISO 400',
+          note: 'Mineral sea-greens, cream highlights, sun-warmed skin, and visible organic grain.'
+        },
+        'lumen-thermal': {
+          name: 'Lumen Thermal',
+          meta: 'LUMEN · 35MM ACETATE → 1-BIT RGB · ISO 200',
+          tag: 'LUMEN THERMAL · 1-BIT RGB',
+          note: '35mm acetate exposure split into three 1200-dot 1-bit RGB thermal plates and reintegrated into a crisp halftone.'
+        },
+        'lumen-drift': {
+          name: 'Lumen Drift',
+          meta: 'LUMEN · 35MM ACETATE → 1-BIT RGB · ISO 400',
+          tag: 'LUMEN DRIFT · 1-BIT RGB',
+          note: 'Aged 1-bit RGB thermal plates with deep teal darks, amber halation, and subject-clustered fireflies.'
+        },
+        'lumen-1600': {
+          name: 'Lumen 1600',
+          meta: 'LUMEN · HYBRID FILM GRAIN + 1-BIT · ISO 1600',
+          tag: 'LUMEN 1600 · HYBRID',
+          note: 'Fast hybrid stock blending bold ISO 1600 silver-gelatin grain with thermal micro-contrast and atmospheric sparkle.'
+        },
+        'lumen-neon': {
+          name: 'Lumen Neon',
+          meta: 'LUMEN · QUANTIZED RGB PACKETS · ISO 400 · FREE STARTER',
+          tag: 'LUMEN NEON · ISO 400',
+          note: 'Neutral 35mm emulsion with discrete R, G, and B spectral light packets and clean optical halos.'
+        },
+        'cyan-shift': {
+          name: 'Cyan Shift',
+          meta: 'EXPERIMENTAL · COLOR SWAP',
+          tag: 'CYAN SHIFT · EXPERIMENTAL',
+          note: 'Signature golden-amber skies feathering softly into clouds while warm earth shifts aquatic turquoise.'
+        },
+        'infra-red': {
+          name: 'Infra Red',
+          meta: 'INFRARED · AEROCHROME INSPIRED · ISO 200',
+          tag: 'INFRA RED · ISO 200',
+          note: 'False-color Aerochrome infrared transformation with crimson foliage, cool turquoise skies, and natural skin protection.'
+        },
+        'noir-3200': {
+          name: 'Noir 3200',
+          meta: 'BLACK & WHITE · ISO 3200',
+          tag: 'NOIR 3200 · MONOCHROME',
+          note: 'Expressive high-speed monochrome with deep dramatic blacks, substantial silver grain, and luminous highlight glow.'
+        }
+      };
+
+      const stage = document.getElementById('labStage');
+      const beforeImg = document.getElementById('labBefore');
+      const afterImg = document.getElementById('labAfter');
+      const divider = document.getElementById('labDivider');
+      const rightTag = document.getElementById('labRightTag');
+      const nameEl = document.getElementById('labName');
+      const metaEl = document.getElementById('labMeta');
+      const noteEl = document.getElementById('labNote');
+      const pills = document.querySelectorAll('#stockPills .stock-pill');
+
+      let pos = 0.36;
+      let dragging = false;
+
+      function setSplit(p) {
+        pos = Math.max(0.05, Math.min(0.95, p));
+        beforeImg.style.clipPath = `inset(0 ${((1 - pos) * 100).toFixed(2)}% 0 0)`;
+        divider.style.left = `${(pos * 100).toFixed(2)}%`;
+      }
+      setSplit(pos);
+
+      function updateFromEvent(e) {
+        const r = stage.getBoundingClientRect();
+        setSplit((e.clientX - r.left) / r.width);
+      }
+
+      stage.addEventListener('pointerdown', e => {
+        dragging = true;
+        stage.setPointerCapture(e.pointerId);
+        updateFromEvent(e);
+      });
+      stage.addEventListener('pointermove', e => {
+        if (dragging || e.pointerType === 'mouse' && e.buttons === 1) {
+          updateFromEvent(e);
+        }
+      });
+      stage.addEventListener('pointerup', () => { dragging = false; });
+      stage.addEventListener('pointercancel', () => { dragging = false; });
+
+      pills.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const slug = btn.dataset.slug;
+          const info = stocks[slug];
+          if (!info) return;
+          pills.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          afterImg.src = `/assets/lab/${slug}.jpg`;
+          afterImg.alt = `Photograph developed on ${info.name} in PEEL35`;
+          rightTag.textContent = info.tag;
+          nameEl.textContent = info.name;
+          metaEl.textContent = info.meta;
+          noteEl.textContent = info.note;
+        });
+      });
+    })();
+
+    // 04: Interactive 3D Backlit Strip Tilt + Live Push/Pull Stops
     (function () {
       const strip = document.getElementById('strip3d');
       const img = document.getElementById('stripImg');
       const readout = document.getElementById('stripReadout');
       const stops = {
-        '-1': { filter: 'brightness(0.86) contrast(1.03) saturate(0.94)', label: 'ISO 400 \u00B7 PULL -1 \u00B7 DIGITAL CHEMISTRY' },
-        'N':  { filter: 'brightness(1.00) contrast(1.00) saturate(1.00)', label: 'ISO 400 \u00B7 NORMAL \u00B7 DIGITAL CHEMISTRY' },
-        '+1': { filter: 'brightness(1.08) contrast(1.09) saturate(1.06)', label: 'ISO 400 \u00B7 PUSH +1 \u00B7 DIGITAL CHEMISTRY' },
-        '+2': { filter: 'brightness(1.16) contrast(1.18) saturate(1.12)', label: 'ISO 400 \u00B7 PUSH +2 \u00B7 DIGITAL CHEMISTRY' }
+        '-1': { filter: 'brightness(0.84) contrast(1.02) saturate(0.94)', label: 'ISO 400 \u00B7 PULL -1 \u00B7 35MM ACETATE' },
+        'N':  { filter: 'brightness(1.00) contrast(1.00) saturate(1.00)', label: 'ISO 400 \u00B7 NORMAL \u00B7 35MM ACETATE' },
+        '+1': { filter: 'brightness(1.10) contrast(1.08) saturate(1.05)', label: 'ISO 400 \u00B7 PUSH +1 \u00B7 35MM ACETATE' },
+        '+2': { filter: 'brightness(1.20) contrast(1.16) saturate(1.10)', label: 'ISO 400 \u00B7 PUSH +2 \u00B7 35MM ACETATE' }
       };
-      img.style.filter = stops['+1'].filter;
       document.querySelectorAll('.stop-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.stop-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
-          const cfg = stops[btn.dataset.stop];
-          img.style.filter = cfg.filter;
-          readout.textContent = cfg.label;
+          const s = stops[btn.dataset.stop];
+          img.style.filter = s.filter;
+          readout.textContent = s.label;
         });
       });
+      img.style.filter = stops['+1'].filter;
       strip.addEventListener('pointermove', e => {
         const r = strip.getBoundingClientRect();
-        const x = ((e.clientX - r.left) / r.width - 0.5) * 14;
-        const y = ((e.clientY - r.top) / r.height - 0.5) * -10;
-        strip.style.transform = `rotateY(${x.toFixed(1)}deg) rotateX(${y.toFixed(1)}deg)`;
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        strip.style.transform = `rotateY(${(nx * 14).toFixed(2)}deg) rotateX(${(-ny * 10).toFixed(2)}deg)`;
       });
       strip.addEventListener('pointerleave', () => {
         strip.style.transform = 'rotateY(0deg) rotateX(0deg)';
       });
     })();
 
-    // Beat 3: Clickable contact sheet red China-marker pick
+    // 05: Interactive Contact Sheet China-Marker Picker
     (function () {
       const frames = document.querySelectorAll('#sheetFrames .sheet-frame');
       const label = document.getElementById('sheetPickLabel');
       frames.forEach(f => {
         f.addEventListener('click', () => {
-          frames.forEach(x => x.classList.remove('picked'));
-          f.classList.add('picked');
-          label.textContent = `PICK ${f.dataset.tag} \u00B7 8\u00D710 CONTACT SHEET`;
+          f.classList.toggle('picked');
+          const picks = Array.from(frames).filter(x => x.classList.contains('picked')).map(x => x.dataset.tag);
+          label.textContent = picks.length
+            ? `PICKS ${picks.join(', ')} \u00B7 8\u00D710 CONTACT SHEET`
+            : `TAP ANY FRAME TO MARK \u00B7 8\u00D710 SHEET`;
         });
       });
     })();
