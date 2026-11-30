@@ -1012,14 +1012,32 @@
       .obsidian-matte { width: 196px; transform: rotate(3deg) translateX(-16px); }
     }
     @media (max-width: 580px) {
-      .hero { min-height: 92svh; padding: 108px 20px 44px; }
-      .hero-media img { object-position: 56% 32%; }
+      .hero { min-height: 94svh; padding: 140px 20px 44px; }
+      .hero-media img { object-position: 60% 26%; }
+      .hero-media::after {
+        background:
+          linear-gradient(180deg, rgba(6,6,7,0.42) 0%, rgba(6,6,7,0.12) 26%, rgba(6,6,7,0.62) 52%, rgba(6,6,7,0.88) 78%, #060607 100%),
+          linear-gradient(90deg, rgba(6,6,7,0.58) 0%, rgba(6,6,7,0.22) 60%, rgba(6,6,7,0.18) 100%);
+      }
       .vf-corners { inset: 74px 16px 16px; }
       section { padding: 76px 20px; }
       .nav-inner { padding: 12px 20px; }
       .specs, .pricing-grid { grid-template-columns: 1fr; }
       .pricing-box { padding: 40px 22px; }
       .lab-shell { padding: 14px; }
+      .lab-tag {
+        top: 8px;
+        padding: 4px 8px;
+        font-size: 8.5px;
+        letter-spacing: 0.08em;
+        max-width: calc(50% - 12px);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .lab-tag.left { left: 8px; }
+      .lab-tag.right { right: 8px; }
+      .lab-knob { width: 36px; height: 36px; font-size: 11px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
