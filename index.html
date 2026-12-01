@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PEEL35 | Digital Chemistry for iPhone and iPad</title>
-  <meta name="description" content="More than a filter. Real Apple Metal 35mm film optics on iPhone and iPad: 87 film stocks, 35mm acetate to 1-bit RGB thermal Lumen emulsions, optical halation, 3D backlit inspection, 12-shot rolls, and 8×10 contact sheets." />
+  <title>PEEL35 | 35mm Photochemistry for iPhone and iPad</title>
+  <meta name="description" content="Procedural 35mm negative development and 380-780 nm spectral readout on iPhone and iPad: 87 film stocks, 35mm acetate to 1-bit RGB thermal Lumen emulsions, optical halation, 3D backlit inspection, 12-shot rolls, and 8×10 contact sheets." />
   <meta property="og:title" content="PEEL35 | Film. From the negative up." />
-  <meta property="og:description" content="Real Metal 35mm film optics on iPhone. 60+ emulsions, Lumen 35mm acetate → 1-bit RGB thermal engine, 3D backlit darkroom, 8×10 contact sheets, and lossless EXIF exports. One-time lifetime unlock." />
+  <meta property="og:description" content="Procedural 35mm negative development and 380-780 nm spectral readout on iPhone and iPad. 87 emulsions, Lumen 1-bit RGB thermal engine, 3D backlit darkroom, 8×10 contact sheets, and zero subscriptions." />
   <meta property="og:url" content="https://peel35.com/" />
   <meta property="og:image" content="https://peel35.com/assets/hero-inspect.jpg" />
   <meta property="og:type" content="website" />
@@ -124,7 +124,7 @@
     .nav-cta:hover { transform: translateY(-1px); opacity: 0.93; }
 
     /* ============================================================
-       HERO — Full-bleed Intro Inspection Chiaroscuro Photograph
+       HERO : Full-bleed Intro Inspection Chiaroscuro Photograph
        ============================================================ */
     .hero {
       position: relative;
@@ -394,7 +394,7 @@
     }
 
     /* ============================================================
-       01 — INTERACTIVE LIVE FILM LAB COMPARATOR
+       01 : INTERACTIVE LIVE FILM LAB COMPARATOR
        ============================================================ */
     .lab-shell {
       background: var(--surface);
@@ -544,7 +544,7 @@
     }
 
     /* ============================================================
-       02 — LUMEN: 35MM ACETATE → 1-BIT RGB THERMAL MEDIUM
+       02 : LUMEN: 35MM ACETATE → 1-BIT RGB THERMAL MEDIUM
        ============================================================ */
     .lumen-card {
       position: relative;
@@ -618,7 +618,7 @@
     .lumen-tile span { font-size: 12px; color: var(--muted); }
 
     /* ============================================================
-       03 — EDITORIAL MONOGRAPH GALLERY
+       03 : EDITORIAL MONOGRAPH GALLERY
        ============================================================ */
     .gallery-grid {
       display: grid;
@@ -656,7 +656,7 @@
     .frame-cap span { font-size: 12px; color: var(--muted); }
 
     /* ============================================================
-       04 — 3D BACKLIT INSPECTION (INSPIRED BY INTRO SCENE)
+       04 : 3D BACKLIT INSPECTION (INSPIRED BY INTRO SCENE)
        ============================================================ */
     .split {
       display: grid;
@@ -773,7 +773,7 @@
     }
 
     /* ============================================================
-       05 — 12-SHOT ROLLS, CONTACT SHEET & DARKROOM PRINTS
+       05 : 12-SHOT ROLLS, CONTACT SHEET & DARKROOM PRINTS
        ============================================================ */
     .sheet-card {
       background: #0a0a0c;
@@ -914,7 +914,7 @@
     .spec-item span { font-size: 12.5px; color: var(--muted); }
 
     /* ============================================================
-       06 — APP ICON + LIFETIME VAULT PRICING
+       06 : APP ICON + LIFETIME VAULT PRICING
        ============================================================ */
     .pricing-box {
       position: relative;
@@ -1000,9 +1000,113 @@
     .foot-links a { text-decoration: none; transition: color 0.18s; }
     .foot-links a:hover { color: var(--ink); }
 
+    /* Photochemical Pipeline & Contrast Comparison */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .pipeline-step {
+      padding: 24px 22px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .pipeline-step .num {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+    .pipeline-step h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+    .pipeline-step p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+    .pipeline-foot {
+      font-size: 13.5px;
+      color: var(--muted);
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--line);
+      line-height: 1.58;
+    }
+    .pipeline-foot strong { color: var(--ink); font-weight: 600; }
+
+    .compare-shell {
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .compare-row {
+      display: grid;
+      grid-template-columns: 0.85fr 1.25fr 1fr;
+      gap: 20px;
+      padding: 20px 26px;
+      border-top: 1px solid var(--line);
+      align-items: start;
+    }
+    .compare-row.head {
+      border-top: 0;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 15px 26px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .compare-row.head .col-peel { color: var(--amber); }
+    .compare-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      padding-top: 2px;
+    }
+    .compare-peel {
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .compare-other {
+      font-size: 14px;
+      color: var(--faint);
+      line-height: 1.55;
+    }
+
     /* Responsive */
     @media (max-width: 920px) {
-      .hero-inner, .split, .gallery-grid, .lumen-steps, .lumen-triptych { grid-template-columns: 1fr; }
+      .hero-inner, .split, .gallery-grid, .lumen-steps, .lumen-triptych, .pipeline-grid { grid-template-columns: 1fr; }
+      .compare-row { grid-template-columns: 1fr; gap: 8px; padding: 18px 20px; }
+      .compare-row.head { display: none; }
+      .compare-peel::before {
+        content: "PEEL35: ";
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        color: var(--amber);
+      }
+      .compare-other::before {
+        content: "TYPICAL FILTER APP: ";
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        color: var(--faint);
+      }
       .proof-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hero-hud { align-items: flex-start; text-align: left; }
       .nav-links .hide-sm { display: none; }
@@ -1078,8 +1182,8 @@
         <div class="pill"><span class="pill-dot"></span>Apple Metal Optics &middot; 35mm Acetate &middot; 1-Bit RGB Lumen</div>
         <h1>Film.<br />From the negative up.</h1>
         <p class="hero-sub">
-          More than a filter. PEEL35 models real 35mm acetate density curves, optical edge halation,
-          organic silver-halide grain, and 1-bit RGB thermal reintegration, 100% on your iPhone and iPad.
+          More than a filter. PEEL35 runs procedural 35mm negative development, physical silver-halide grain,
+          optical edge halation, 380&ndash;780 nm spectral readout, and 1-bit RGB Lumen plates, 100% on your iPhone and iPad.
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="#emulsions">
@@ -1089,7 +1193,7 @@
           <a class="btn-ghost" href="#pricing">Lifetime Unlock &middot; $19.95</a>
         </div>
         <div class="hud-meta">
-          <span>60+ Film Stocks</span>
+          <span>87 Film Stocks</span>
           <span>100% On-Device</span>
           <span>Zero Subscriptions</span>
         </div>
@@ -1112,12 +1216,12 @@
   <div class="proof-strip">
     <div class="proof-inner">
       <div class="proof-stat">
-        <strong>60+</strong>
+        <strong>87</strong>
         <span>Curated Film Emulsions</span>
       </div>
       <div class="proof-stat">
-        <strong>35mm &rarr; 1-Bit</strong>
-        <span>Lumen RGB Thermal Medium</span>
+        <strong>380&ndash;780 nm</strong>
+        <span>Spectral Light-Table Scan</span>
       </div>
       <div class="proof-stat">
         <strong>300 DPI</strong>
@@ -1130,8 +1234,41 @@
     </div>
   </div>
 
+  <!-- How PEEL35 Develops Film -->
+  <section id="pipeline" class="no-border" style="padding-bottom:24px;">
+    <div class="section-head">
+      <div class="eyebrow">Photochemical Engine &middot; Apple Metal</div>
+      <h2>Expose. Develop.<br />Scan with light.</h2>
+      <p class="section-copy">
+        Most film apps stamp a flat color overlay and tiled noise texture on top of a finished JPEG.
+        PEEL35 models how a physical 35mm frame actually forms, grain by grain, directly on Apple Metal.
+      </p>
+    </div>
+
+    <div class="pipeline-grid">
+      <div class="pipeline-step">
+        <div class="num">STAGE 01 &middot; EXPOSE</div>
+        <h3>Virtual 35mm Negative</h3>
+        <p>Scene light exposes calibrated red, green, and blue emulsion layers with per-stock latitude, dye response, and optical scatter.</p>
+      </div>
+      <div class="pipeline-step">
+        <div class="num">STAGE 02 &middot; DEVELOP</div>
+        <h3>Grain, Halation &amp; Push/Pull</h3>
+        <p>Silver-halide density builds organically with resolution-aware grain, physical highlight halation, and post-capture push/pull stops (&minus;1 to +2).</p>
+      </div>
+      <div class="pipeline-step">
+        <div class="num">STAGE 03 &middot; SPECTRAL SCAN</div>
+        <h3>380&ndash;780 nm Light-Table Pass</h3>
+        <p>A spectral light-table readout converts negative density to positive color, ready for 3D backlit inspection, 8&times;10 contact sheets, or Scan Reels.</p>
+      </div>
+    </div>
+    <p class="pipeline-foot">
+      <strong>87 stocks, one physical darkroom:</strong> 40 flagship house emulsions (including BRKLYN-400, RF PRO 400, Tungsten 800, Noir 3200, all 8 Lumen 1-bit stocks, and all 5 Infrared stocks) run full procedural negative development; 47 classic-film interpretations pair calibrated 16-bit tetrahedral color tables with PEEL35's physical Metal grain, push/pull curves, and darkroom optics.
+    </p>
+  </section>
+
   <!-- 01 Interactive Live Emulsion Comparator -->
-  <section id="emulsions" class="no-border">
+  <section id="emulsions">
     <div class="section-head">
       <div class="eyebrow">01 &middot; Live Metal Emulsion Lab</div>
       <h2>Drag across real chemistry.<br />Zero CSS tricks.</h2>
@@ -1396,7 +1533,42 @@
     </div>
   </section>
 
-  <!-- 06 Pricing Vault & Native Liquid Glass Icons -->
+  <!-- 07 Why PEEL35 vs. Typical Filter Apps -->
+  <section id="compare">
+    <div class="section-head">
+      <div class="eyebrow">07 &middot; Why PEEL35 Is Different</div>
+      <h2>Built like a darkroom,<br />not a filter feed.</h2>
+    </div>
+    <div class="compare-shell">
+      <div class="compare-row head">
+        <div>Discipline</div>
+        <div class="col-peel">PEEL35 (Native Apple Metal)</div>
+        <div>Typical Film Filter App</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-label">Color &amp; Tone</div>
+        <div class="compare-peel">Procedural 35mm negative development &amp; 380&ndash;780 nm spectral readout, plus 47 classic-stock 16-bit calibrated Metal pipelines.</div>
+        <div class="compare-other">Flat color preset slapped over a finished JPEG with generic opacity sliders.</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-label">Grain &amp; Halation</div>
+        <div class="compare-peel">Physical silver-halide grain structure and thresholded red-orange highlight halation computed per pixel, plus exclusive 35mm &rarr; 1-bit RGB Lumen plates.</div>
+        <div class="compare-other">Static repeating noise PNG overlay and artificial blur glow.</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-label">After Capture</div>
+        <div class="compare-peel">3D backlit acetate strip tilt, loupe grain zoom, post-capture push/pull stops (&minus;1 to +2), 12-shot rolls, 300 DPI 8&times;10 contact sheets, and animated Scan Reels.</div>
+        <div class="compare-other">Single compressed JPEG saved straight to camera roll.</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-label">Ownership &amp; Privacy</div>
+        <div class="compare-peel">Free starter roll + 3 daily developments, or $19.95 once forever. 100% on-device with zero accounts, zero cloud uploads, and zero tracking.</div>
+        <div class="compare-other">$30&ndash;$60/year recurring subscription, mandatory sign-in, and analytics SDKs.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 Pricing Vault & Native Liquid Glass Icons -->
   <section id="pricing">
     <div class="pricing-box">
       <div class="icon-duo" aria-label="PEEL35 Light and Dark Mode iOS App Icons">
@@ -1416,7 +1588,7 @@
       </div>
       <div class="pricing-grid">
         <div class="spec-item">
-          <strong>60+ Film Vault</strong>
+          <strong>87 Film Vault</strong>
           <span>Portrait, Editorial, all 8 Lumen 1-bit stocks, Cinema, B&amp;W, Artists, Infrared &amp; Expired.</span>
         </div>
         <div class="spec-item">
