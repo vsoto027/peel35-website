@@ -236,6 +236,29 @@
       inset: 0;
       z-index: 0;
     }
+    .hero-mobile-scan {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: #060608;
+    }
+    .hero-mobile-scan img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+    }
+    .gallery-swipe-hint {
+      display: none;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gallery-muted);
+      margin-bottom: 14px;
+    }
     .hero-slide {
       position: absolute;
       inset: 0;
@@ -1112,14 +1135,237 @@
       .tier-col + .tier-col { border-top-color: rgba(255, 255, 255, 0.26); margin-top: 0; }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 768px) {
+      .nav-inner { padding: 12px 18px; }
       .nav-links a:not(.nav-cta) { display: none; }
-      .gallery-wall { grid-template-columns: 1fr; gap: 28px; }
-      .family-index { grid-template-columns: 1fr; }
-      .family-cell + .family-cell { padding-left: 0; border-left: 0; }
-      .spec-row { grid-template-columns: 1fr; gap: 4px; }
-      .sheet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .hero { min-height: 92svh; }
+
+      /* Dedicated Mobile Half-Developed 35mm Scan Reel Hero */
+      .hero {
+        min-height: 100vh;
+        min-height: 100svh;
+        justify-content: flex-end;
+      }
+      .hero-slides { display: none; }
+      .hero-mobile-scan { display: block; }
+      .hero-scrim {
+        background:
+          linear-gradient(180deg,
+            rgba(6, 6, 8, 0.56) 0%,
+            rgba(6, 6, 8, 0.04) 15%,
+            rgba(6, 6, 8, 0.0) 44%,
+            rgba(6, 6, 8, 0.68) 60%,
+            rgba(6, 6, 8, 0.94) 76%,
+            #060608 100%);
+      }
+      .hero-content {
+        padding: 0 20px 26px;
+        gap: 0;
+      }
+      .hero-kicker {
+        font-size: 10px;
+        margin-bottom: 10px;
+      }
+      .hero h1 {
+        font-size: clamp(44px, 12.2vw, 56px);
+        line-height: 0.95;
+        margin-bottom: 12px;
+      }
+      .hero-sub {
+        font-size: 14.5px;
+        line-height: 1.48;
+        margin-bottom: 18px;
+        max-width: 340px;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .hero-actions .btn-primary {
+        width: 100%;
+        padding: 15px 22px;
+        font-size: 15px;
+      }
+      .hero-actions .btn-link {
+        align-self: center;
+        font-size: 13.5px;
+        padding: 4px 2px;
+      }
+      .hero-note {
+        margin-top: 14px;
+        text-align: center;
+        font-size: 10px;
+        letter-spacing: 0.09em;
+      }
+      .hero-rail { display: none; }
+
+      /* Tighter mobile section rhythm */
+      .section-gallery,
+      .section-lab,
+      .section-porcelain,
+      .section-darkroom,
+      .section-prints,
+      .section-ownership {
+        padding-top: 64px;
+        padding-bottom: 72px;
+      }
+      .editorial-head,
+      .lab-head {
+        margin-bottom: 28px;
+        gap: 16px;
+      }
+      .display-h2 {
+        font-size: clamp(34px, 9.5vw, 44px);
+      }
+      .lead-copy { font-size: 15px; }
+
+      /* Swipeable horizontal gallery wall on mobile (VSCO/App Store feel) */
+      .gallery-swipe-hint { display: block; }
+      .gallery-wall {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 14px;
+        margin-left: calc(var(--pad-x) * -1);
+        margin-right: calc(var(--pad-x) * -1);
+        padding-left: var(--pad-x);
+        padding-right: var(--pad-x);
+        scrollbar-width: none;
+      }
+      .gallery-wall::-webkit-scrollbar { display: none; }
+      .gallery-wall .print-figure {
+        flex: 0 0 82vw;
+        scroll-snap-align: start;
+      }
+      .gallery-wall .print-frame {
+        aspect-ratio: 4 / 5;
+      }
+      .print-meta {
+        font-size: 10px;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+      }
+
+      /* Compact 2x2 stock index on mobile */
+      .family-index {
+        margin-top: 40px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .family-cell {
+        padding: 18px 14px 18px 0;
+      }
+      .family-cell:nth-child(even) {
+        padding-left: 16px;
+        padding-right: 0;
+        border-left: 1px solid var(--gallery-line);
+      }
+      .family-cell:nth-child(odd) {
+        padding-left: 0;
+        border-left: 0;
+      }
+      .family-num { font-size: 32px; margin-bottom: 6px; }
+      .family-label { font-size: 13px; }
+      .family-desc { font-size: 12px; line-height: 1.45; }
+
+      /* Mobile Live Compare Lab: taller portrait stage + horizontal pill tray */
+      .lab-stage {
+        aspect-ratio: 4 / 5;
+        max-height: 460px;
+      }
+      .lab-corner {
+        top: 12px;
+        font-size: 9.5px;
+        letter-spacing: 0.08em;
+        padding: 5px 8px;
+      }
+      .lab-corner-left { left: 12px; }
+      .lab-corner-right { right: 12px; }
+      .lab-bar {
+        padding: 18px 0 16px;
+        gap: 8px;
+      }
+      .lab-stock-name { font-size: 26px; }
+      .lab-stock-desc { font-size: 13.5px; }
+      .lab-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-top: 16px;
+        margin-left: calc(var(--pad-x) * -1);
+        margin-right: calc(var(--pad-x) * -1);
+        padding-left: var(--pad-x);
+        padding-right: var(--pad-x);
+      }
+      .lab-pills::-webkit-scrollbar { display: none; }
+      .lab-pill {
+        flex: 0 0 auto;
+        padding: 8px 13px;
+        font-size: 10.5px;
+      }
+
+      /* Horizontal swipeable Lumen 1-Bit triptych on mobile */
+      .lumen-triptych {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 14px;
+        margin-left: calc(var(--pad-x) * -1);
+        margin-right: calc(var(--pad-x) * -1);
+        padding-left: var(--pad-x);
+        padding-right: var(--pad-x);
+        scrollbar-width: none;
+      }
+      .lumen-triptych::-webkit-scrollbar { display: none; }
+      .lumen-triptych .print-figure {
+        flex: 0 0 80vw;
+        scroll-snap-align: start;
+      }
+      .process-strip { margin-top: 36px; }
+      .process-step { padding: 20px 0 0; }
+      .process-step + .process-step { margin-top: 20px; padding-top: 20px; }
+
+      /* Darkroom 3D strip & specs */
+      .strip-stage { padding: 8px 0; }
+      .film-strip-3d { padding: 18px 12px; }
+      .sprockets { gap: 6px; }
+      .sprockets span { height: 9px; }
+      .strip-caption { font-size: 10px; flex-wrap: wrap; gap: 10px; }
+      .spec-row { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
+
+      /* Contact Sheet mobile spacing */
+      .sheet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .sheet-footer {
+        font-size: 9px;
+        letter-spacing: 0.08em;
+        gap: 12px;
+      }
+      .reels-band {
+        margin-top: 48px;
+        padding-top: 40px;
+        gap: 28px;
+      }
+
+      /* Vermilion close */
+      .ownership-h2 { font-size: clamp(42px, 11.5vw, 56px); }
+      .ownership-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+      .ownership-actions .btn-primary { width: 100%; }
+      .ownership-actions .btn-link { align-self: center; }
+    }
+
+    @media (max-width: 768px) and (max-height: 720px) {
+      .hero-content { padding: 0 18px 18px; }
+      .hero h1 { font-size: 40px; margin-bottom: 8px; }
+      .hero-sub { font-size: 13.5px; margin-bottom: 14px; }
+      .hero-actions { gap: 8px; }
+      .hero-actions .btn-primary { padding: 13px 20px; font-size: 14.5px; }
+      .hero-note { display: none; }
     }
   </style>
 </head>
@@ -1153,6 +1399,9 @@
          1. FULL-BLEED 100SVH INTERACTIVE PHOTOGRAPHY HERO
          ============================================================ -->
     <section class="hero" data-theme="dark" aria-label="PEEL35 Hero">
+      <div class="hero-mobile-scan" aria-hidden="true">
+        <img src="/assets/mobile-hero-scan.jpg" alt="Half-developed 35mm film negative mid-scan from PEEL35 Scan Reel" />
+      </div>
       <div class="hero-slides" id="heroSlides">
         <div class="hero-slide active" data-stock="RF PRO 400" data-meta="ISO 400 · PROCEDURAL NEGATIVE">
           <img src="/assets/hero-inspect.jpg" alt="Portrait developed in PEEL35 RF PRO 400" style="object-position: 62% 36%;" />
@@ -1215,6 +1464,7 @@
           </p>
         </div>
 
+        <div class="gallery-swipe-hint">Swipe prints →</div>
         <div class="gallery-wall">
           <figure class="print-figure span-7">
             <div class="print-frame ratio-4-3">
@@ -1310,8 +1560,8 @@
         <div class="lab-stage" id="labStage" aria-label="Before and after film stock comparator">
           <img src="/assets/lab/original.jpg" alt="Ungraded original camera photograph" />
           <img class="lab-after" id="labAfterImg" src="/assets/lab/riviera400.jpg" alt="Developed PEEL35 photograph" />
-          <div class="lab-corner lab-corner-left">Ungraded Camera</div>
-          <div class="lab-corner lab-corner-right" id="labCornerRight">Riviera 400 · ISO 400</div>
+          <div class="lab-corner lab-corner-left">Original</div>
+          <div class="lab-corner lab-corner-right" id="labCornerRight">Riviera 400</div>
           <div class="lab-beam" id="labBeam">
             <div class="lab-knob" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5.5 4L2 8l3.5 4M10.5 4L14 8l-3.5 4"/></svg>
@@ -1708,7 +1958,7 @@
         const s = stocks[index];
         afterImg.src = s.img;
         afterImg.alt = 'Developed PEEL35 ' + s.name + ' photograph';
-        cornerRight.textContent = s.name + ' · ' + s.iso;
+        cornerRight.textContent = s.name;
         nameEl.textContent = s.name;
         metaEl.textContent = s.meta;
         descEl.textContent = s.desc;
